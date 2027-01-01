@@ -1,0 +1,28 @@
+<!-- Lune's Note: RimWorld 1.7（Waylith，.NET 10）主程序集。引用游戏本体与 Harmony。
+     本机编译：dotnet build -c Release（默认路径指向 G 盘的游戏与创意工坊）；别处编译用 -p:GameDir=... -p:HarmonyDir=... 覆盖。 -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>SaferBuddies</AssemblyName>
+    <RootNamespace>SaferBuddies</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>../../1.7/Assemblies/</OutputPath>
+    <NoWarn>CS1701;CS1702;CS1705</NoWarn>
+    <GameDir Condition="'$(GameDir)' == ''">G:/SteamLibrary/steamapps/common/RimWorld</GameDir>
+    <HarmonyDir Condition="'$(HarmonyDir)' == ''">G:/SteamLibrary/steamapps/workshop/content/294100/2009463077/1.7/Assemblies</HarmonyDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Reference Include="Assembly-CSharp" HintPath="$(GameDir)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityStubs" HintPath="$(GameDir)/UnityStubs.dll" Private="false" />
+    <Reference Include="Waylith" HintPath="$(GameDir)/Waylith.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(HarmonyDir)/0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>
